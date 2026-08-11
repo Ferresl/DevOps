@@ -8,6 +8,8 @@ public class BdgetApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(BdgetApplication.class, args);
+		// MAIN
+
 	}
 
 }
