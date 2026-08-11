@@ -11,6 +11,7 @@ import com.example.bdget.service.StudentService;
 
 import java.util.List;
 import java.util.Optional;
+
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -19,6 +20,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PutMapping;
 
 import org.springframework.web.bind.annotation.CrossOrigin;
+
+import jakarta.validation.Valid;
 
 
 
@@ -39,12 +42,12 @@ public class StudentController {
     public Optional<Student> getStudentById(@PathVariable Long id) {
         return studentService.getStudentById(id);
     }
-
+    @Valid 
     @PostMapping
     public Student creaStudent(@RequestBody Student student) {
         return studentService.createStudent(student);
     }
-    
+    @Valid
     @PutMapping("/{id}")
     public Student updateStudent(@PathVariable Long id, @RequestBody Student student) {
         return studentService.updateStudent(id, student);
